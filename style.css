@@ -1,0 +1,1150 @@
+/* ===================================================
+   Day Spiral Clock - Responsive Styles
+   =================================================== */
+
+/* --- CSS Variables --- */
+:root {
+  --bg-color: #222;
+  --text-color: #fff;
+  --text-muted: #aaa;
+  --text-dim: #888;
+  --btn-bg: rgba(50, 50, 50, 0.85);
+  --btn-bg-hover: rgba(80, 80, 80, 0.95);
+  --btn-border: #666;
+  --btn-secondary-bg: rgba(30, 30, 30, 0.7);
+  --btn-secondary-border: #444;
+  --input-bg: #222;
+  --input-border: #444;
+  --link-color: #ADFF2F;
+  --warning-color: #ffcc00;
+  --modal-overlay-bg: rgba(0, 0, 0, 0.85);
+  --modal-bg: #1a1a1a;
+}
+
+/* --- Base Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* --- App Container --- */
+#app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Canvas Container --- */
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#canvas-container canvas {
+  display: block;
+}
+
+/* --- UI Overlay Layer --- */
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* --- Visibility Classes --- */
+.hidden {
+  display: none !important;
+}
+
+.mobile-only {
+  display: none;
+  /* Hidden by default, shown in mobile media query */
+}
+
+/* GPS button visibility controlled by JavaScript + CSS */
+#btn-gps-ok:not(.gps-show),
+#btn-gps-ok-mobile:not(.gps-show) {
+  display: none !important;
+}
+
+/* --- Corner Containers --- */
+.ui-corner {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* --- Top Left --- */
+#top-left-container {
+  top: 12px;
+  left: 12px;
+  max-width: 280px;
+  align-items: flex-start;
+}
+
+#app-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  /* Enforce min-height to match Right Side (Info + Time) for button alignment */
+  min-height: 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  /* Top align the text */
+}
+
+#app-description {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 2px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  /* Line wrapping handled automatically */
+}
+
+#app-description p {
+  margin: 0;
+}
+
+#app-version {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  margin-top: -4px;
+  margin-bottom: 0;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+/* --- Top Right --- */
+#top-right-container {
+  top: 12px;
+  right: 12px;
+  align-items: flex-end;
+  text-align: right;
+  max-width: 200px;
+}
+
+#location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+#locale-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+#time-display {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+#date-display,
+#day-display,
+#dst-display,
+#sunrise-display,
+#sunset-display {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+#vpn-warning {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--warning-color);
+  padding: 8px 12px;
+  background: rgba(255, 204, 0, 0.1);
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  border-radius: 6px;
+  margin-top: 10px;
+  max-width: 260px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+#vpn-warning.visible {
+  display: block;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+#precise-hint {
+  display: none;
+}
+
+
+
+/* --- Bottom Left --- */
+#bottom-left-container {
+  bottom: 12px;
+  left: 12px;
+  max-width: 260px;
+}
+
+.input-prompt {
+  font-size: 0.7rem;
+  color: #ffffff;
+  /* Changed from var(--text-dim) to white for better visibility */
+  margin-bottom: 4px;
+}
+
+.input-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+#input-city {
+  flex: 1;
+  background: #eee;
+  /* Light background for distinct input look */
+  border: 1px solid #ccc;
+  color: #000;
+  /* Dark text */
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#input-city:focus {
+  outline: none;
+  border-color: #666;
+  background: #fff;
+}
+
+.coord-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coord-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.coord-row label {
+  font-size: 0.7rem;
+  color: #ffffff;
+  /* Changed from var(--text-dim) to white for better readability */
+  min-width: 24px;
+}
+
+.coord-input {
+  width: 55px;
+  background: #eee;
+  /* Light background */
+  border: 1px solid #ccc;
+  color: #333;
+  /* Darker text */
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.coord-input:focus {
+  outline: none;
+  border-color: #666;
+  background: #fff;
+}
+
+.input-pending {
+  background-color: #fff8c4 !important;
+  /* Soft yellow to indicate pending state */
+  border-color: #e6b000 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease;
+}
+
+/* --- Bottom Right --- */
+#bottom-right-container {
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  pointer-events: none;
+  align-items: flex-end;
+  text-align: right;
+  gap: 8px;
+  /* Spacing between Presets and Footer Row */
+}
+
+.preset-buttons {
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  width: max-content;
+  margin-left: auto;
+  pointer-events: auto;
+  margin-bottom: 8px;
+  /* Lift up to clear Zen button area */
+}
+
+.footer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+
+/* --- Button Styles --- */
+.ui-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-color);
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-btn.toggled-on {
+  background: var(--btn-bg-hover);
+  border-color: #999;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.ui-btn.warning-bg {
+  background-color: #ffcc00 !important;
+  color: #000 !important;
+  border-color: #aa8800 !important;
+}
+
+.ui-btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.ui-btn:active {
+  transform: scale(0.98);
+}
+
+.ui-btn.small {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+.ui-btn.secondary {
+  background: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-border);
+  /* font-size: 0.75rem; Removed to allow inheritance/media query override */
+}
+
+.ui-btn.preset {
+  font-size: 0.8rem;
+  /* Matched to default button size */
+  padding: 6px 12px;
+}
+
+/* --- Links --- */
+#link-website {
+  color: var(--link-color);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+#link-website:hover {
+  text-decoration: underline;
+}
+
+/* --- Highlights & Animations --- */
+@keyframes fs-highlight-pulse {
+  0% {
+    background-color: rgba(150, 130, 0, 0.6);
+  }
+
+  /* Muted Yellow */
+  50% {
+    background-color: #ffcc00;
+  }
+
+  /* Bright Yellow (var--warning-color) */
+  100% {
+    background-color: rgba(150, 130, 0, 0.6);
+  }
+
+  /* Back to Muted */
+}
+
+.fs-highlight-pulse {
+  animation: fs-highlight-pulse 0.5s ease-in-out 2;
+  /* 0.5s = 2Hz, 2 iterations = 1 second */
+  animation-fill-mode: forwards;
+  border-color: #aa8800 !important;
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* --- Modals --- */
+#modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--modal-overlay-bg);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+}
+
+#modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--modal-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  padding: 20px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content.hidden {
+  display: none;
+}
+
+.modal-content.large {
+  max-width: 800px;
+  width: 95%;
+}
+
+.modal-content>h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  text-align: center;
+}
+
+/* Compact modal layout */
+.modal-content.compact {
+  max-width: 400px;
+  /* Reduced width */
+}
+
+.modal-body {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  line-height: 1.4;
+  overflow-y: visible;
+  /* No scroll */
+  max-height: 90vh;
+  /* Relaxed constraint */
+  padding: 0 5px;
+}
+
+hr.separator {
+  margin: 10px 0;
+  border: none;
+  border-top: 1px solid #444;
+}
+
+.button-row-split {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.button-row-split .ui-btn {
+  flex: 1;
+  /* Equal width buttons */
+  padding: 8px 5px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.help-text {
+  font-size: 0.8rem;
+  color: #fff;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.modal-input {
+  width: 100%;
+  background: #eee;
+  /* Light background */
+  border: 1px solid #ccc;
+  color: #000;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.modal-input.small {
+  width: 80px;
+}
+
+.coord-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-row label {
+  color: #fff;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.preset-modal {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.error-msg {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  min-height: 1.2em;
+}
+
+/* --- New Unified Modal Styles --- */
+.location-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: #ddd;
+  border-bottom: 1px solid #444;
+  padding-bottom: 4px;
+}
+
+.location-section {
+  padding: 5px 0;
+}
+
+.modal-actions-inline {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+#modal-select-location hr {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 10px 0;
+}
+
+/* --- Visibility Classes --- */
+.desktop-only {
+  display: block;
+}
+
+.desktop-only-flex {
+  display: flex !important;
+}
+
+.desktop-only-inline {
+  display: inline;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* ===================================================
+   RESPONSIVE: Mobile Portrait & Landscape (Unified Mobile)
+   =================================================== */
+@media screen and (max-width: 950px),
+screen and (max-height: 600px) {
+
+  /* Toggle Visibility */
+  .desktop-only {
+    display: none !important;
+  }
+
+  .desktop-only-flex {
+    display: none !important;
+  }
+
+  .desktop-only-inline {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  /* Hide description on mobile (shown in About modal instead) */
+  #app-description {
+    display: none;
+  }
+
+  /* Adjust Layouts */
+  #top-left-container {
+    max-width: 50%;
+  }
+
+  #top-right-container {
+    max-width: 50%;
+  }
+
+  #bottom-left-container {
+    max-width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: 15px;
+    /* Lowered to fill corner space */
+  }
+
+  @media (orientation: portrait) {
+    #bottom-left-container {
+      max-width: calc(100% - 24px);
+    }
+  }
+
+  .button-group-bottom,
+  .button-group-bottom-right {
+    display: flex !important;
+    gap: 8px;
+  }
+
+  .button-group-bottom {
+    flex-direction: column;
+  }
+
+  .button-group-bottom-right {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  #bottom-right-container {
+    align-items: flex-end;
+    pointer-events: auto;
+  }
+
+  .ui-btn {
+    font-size: 0.9rem;
+    padding: 7px 11px;
+    color: #fff;
+  }
+
+  /* Specific Tweaks - INCREASED SIZE */
+  #app-title {
+    font-size: 1.3rem;
+    /* Increased ~20% from 1.1rem */
+    min-height: 1.4rem;
+    /* Reduced to pull buttons UP */
+  }
+
+  #locale-title {
+    font-size: 0.75rem;
+    /* Reduced for limited horizontal space */
+  }
+
+  #time-display {
+    font-size: 1.3rem;
+    /* Match app title size */
+    font-weight: 400;
+    /* Non-bold */
+    color: var(--text-color);
+  }
+
+  #vpn-warning {
+    font-size: 0.65rem;
+    /* Reduced to fit mobile */
+    margin-bottom: 0;
+    max-width: 160px;
+    /* Constrain width on mobile */
+    padding: 4px 8px;
+  }
+
+  @media (orientation: portrait) {
+    #vpn-warning {
+      max-width: 100%;
+    }
+  }
+
+  #app-version {
+    display: block !important;
+    font-size: 0.7rem;
+    margin-top: -8px;
+    color: var(--text-muted);
+  }
+
+  .input-prompt {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===================================================
+   RESPONSIVE: Mobile Portrait Specific
+   =================================================== */
+@media screen and (max-width: 950px) and (orientation: portrait) {
+
+  /* In portrait, hide desktop GPS button, show mobile GPS button */
+  #btn-gps-ok {
+    display: none !important;
+  }
+
+  #btn-gps-ok-mobile.gps-show {
+    display: block !important;
+  }
+}
+
+/* ===================================================
+   RESPONSIVE: Mobile Landscape Specific
+   =================================================== */
+@media screen and (max-width: 950px) and (orientation: landscape) {
+
+  /* In landscape, hide the mobile GPS button, show desktop GPS button */
+  #btn-gps-ok-mobile {
+    display: none !important;
+  }
+
+  #btn-gps-ok.gps-show {
+    display: block !important;
+  }
+
+  #top-left-container {
+    max-width: 250px;
+    max-height: 40%;
+  }
+
+  #top-right-container {
+    max-width: 200px;
+  }
+
+  #bottom-left-container {
+    bottom: 8px;
+  }
+
+  /* Constrain tip message width to prevent overlap */
+  #precise-hint {
+    max-width: 130px;
+    /* Approx width of Fetch Location button */
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 0.65rem;
+    margin-bottom: 0;
+    margin-top: -2px;
+  }
+
+  #vpn-warning {
+    max-width: 180px;
+    /* Even narrower */
+    margin-left: -8px;
+    /* Shift slightly left */
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 0.65rem;
+    margin-bottom: 0;
+  }
+
+  /* Loc Details: Two-column grid for landscape to save vertical space */
+  #details-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 4px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  #details-content hr {
+    grid-column: span 2;
+    margin: 5px 0 !important;
+  }
+
+  #details-content p {
+    margin: 2px 0;
+  }
+
+  .modal-content {
+    padding: 12px 20px;
+    gap: 8px;
+    max-width: 500px;
+  }
+
+  .modal-content>h2 {
+    font-size: 1.1rem;
+  }
+
+  /* Button Sizing for Landscape - INCREASED SIZE (~10%) */
+  .ui-btn {
+    font-size: 0.85rem;
+    padding: 6px 9px;
+  }
+
+  /* Override title sizes for landscape if needed, or let them inherit/adjust */
+  #app-title {
+    font-size: 1.3rem;
+  }
+
+
+
+
+
+}
+
+/* ===================================================
+   RESPONSIVE: Large Desktop
+   =================================================== */
+@media screen and (min-width: 951px) and (min-height: 601px) {
+  #top-left-container {
+    max-width: 350px;
+  }
+
+  #app-title {
+    font-size: 2.2rem;
+    min-height: auto;
+    margin-bottom: 2px;
+  }
+
+  .version-text {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  #app-description {
+    font-size: 0.9rem;
+    max-width: 280px;
+    margin: 4px 0 10px 0;
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* --- TOP RIGHT RE-ORG --- */
+  /* --- TOP RIGHT RE-ORG --- */
+  #top-right-container {
+    max-width: 400px;
+    align-items: flex-end;
+  }
+
+  .top-row-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 5px;
+    justify-content: flex-end;
+    /* Push to right */
+    width: 100%;
+  }
+
+  #time-display-large {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #btn-gps-ok {
+    font-size: 0.9rem;
+    height: fit-content;
+    white-space: nowrap;
+  }
+
+  /* Yellow background for GPS button when not precise/warn */
+  #btn-gps-ok.warning-bg {
+    background-color: var(--warning-color);
+    /* Bright Yellow */
+    color: #000;
+    /* Black text for contrast */
+    border-color: #e6b000;
+    font-weight: 600;
+  }
+
+  #location-description {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+  }
+
+  .desktop-button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  #btn-details-desktop,
+  #btn-select-loc {
+    width: auto;
+    min-width: 140px;
+  }
+
+  /* --- BOTTOM CORNERS --- */
+  .button-group-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    /* Prevent stretching */
+  }
+
+  .button-group-bottom-right {
+    display: flex;
+    flex-direction: column;
+    /* Stack vertically */
+    gap: 8px;
+    align-items: flex-end;
+    pointer-events: auto;
+    /* Enable clicks */
+  }
+
+  #btn-fullscreen-desktop,
+  #btn-zen-desktop,
+  #btn-gmt,
+  #btn-setup {
+    min-width: 100px;
+  }
+}
+
+@media screen and (max-width: 950px),
+screen and (max-height: 600px) {
+  #btn-reset-loc {
+    margin-bottom: 0;
+  }
+}
+
+/* Better visibility for the hint */
+#precise-hint {
+  color: #dddddd;
+  /* Brighter text */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  margin-bottom: 2px;
+}
+
+.hint-arrow {
+  font-size: 1.4em;
+  font-weight: bold;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  color: #ffffff;
+}
+
+/* ===================================================
+   Zen Mode
+   =================================================== */
+body.zen-mode {
+  background-color: #000 !important;
+}
+
+/* Hide UI containers - EXEMPT Bottom Left so Zen button stays */
+body.zen-mode #top-left-container {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Hide Full Screen button in Zen Mode */
+body.zen-mode #btn-fullscreen {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Hide Bottom Left content (if any other children exist) */
+body.zen-mode #bottom-left-container>*:not(.button-group-bottom) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* For mobile specific handling */
+body.zen-mode #btn-gps-ok-mobile,
+body.zen-mode #precise-hint,
+body.zen-mode #vpn-warning {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide specific elements in Top Right but keep Layout */
+/* We want to keep Top Row Group (Time) visible but dim */
+body.zen-mode #top-right-container>*:not(.top-row-group) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+body.zen-mode #btn-gps-ok {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.zen-mode #time-display-large {
+  color: #444;
+  /* Dimmed Time */
+  transition: color 0.5s ease;
+}
+
+/* Hide details in Location Info, keep Title and Time */
+body.zen-mode #location-info>*:not(#locale-title):not(#time-display) {
+  display: none;
+}
+
+/* Hide Bottom Right Presets & Footer Info, AND Desktop Buttons */
+body.zen-mode #bottom-right-container>* {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Dim Visible Elements */
+body.zen-mode #locale-title {
+  color: #666;
+  text-shadow: none;
+}
+
+body.zen-mode #time-display {
+  color: #666;
+}
+
+body.zen-mode #btn-zen {
+  background: transparent;
+  border-color: #555;
+  color: #555;
+}
+
+body.zen-mode #btn-zen:hover {
+  color: #777;
+  border-color: #777;
+}
+
+/* Ensure Desktop Zen button stays visible */
+body.zen-mode .desktop-only.button-group-bottom {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+body.zen-mode #btn-fullscreen-desktop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.zen-mode #btn-zen-desktop {
+  background: transparent;
+  border-color: #555;
+  color: #555;
+}
+
+body.zen-mode #btn-zen-desktop:hover {
+  color: #777;
+  border-color: #777;
+}
+
+/* ----------------------------------------------------- */
+/* DETAILS MODAL GRID                                    */
+/* ----------------------------------------------------- */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+}
+
+.details-column h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #ccc;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+}
+
+.details-column p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+}
+
+.details-column .label {
+  color: #888;
+  font-size: 0.8em;
+  display: block;
+}
+
+.details-column .value {
+  color: #fff;
+  font-weight: bold;
+}
+
+/* On very small screens, stack them */
+@media (max-width: 500px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
